@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сад под стеклом</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfcfb;--text:#1a1a1a;--text2:#555;--accent:#2d5a27;--accent-l:#eef5ee;--border:#e0e0e0;--tg:#2AABEE}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:600;line-height:1.2}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 32px;border-radius:50px;text-decoration:none;font-weight:500;transition:all .3s;cursor:pointer;border:none;font-size:16px;gap:8px}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:#1e3d1a;transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:var(--text);border:1px solid var(--border)}.btn-secondary:hover{background:var(--accent-l);border-color:var(--accent)}
+.btn-tg{background:var(--tg);color:#fff}.btn-tg:hover{background:#1e8bc7;transform:translateY(-2px)}
+.section-header{text-align:center;margin-bottom:48px}.section-header h2{font-size:2.8rem;margin-bottom:16px}.section-header p{color:var(--text2);max-width:600px;margin:0 auto;font-size:1.1rem}
+.hero{padding:120px 0 100px;text-align:center;background:linear-gradient(to bottom,#f4f7f4,var(--bg))}.hero h1{font-size:4.5rem;margin-bottom:16px;font-style:italic;color:var(--accent)}.hero p{font-size:1.35rem;color:var(--text2);max-width:600px;margin:0 auto 40px}.hero-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+.hero-photo{max-width:520px;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(45,90,39,.18)}
+.hero-photo img{width:100%;display:block}
+.tg-tab{position:fixed;right:20px;bottom:20px;z-index:9998;display:flex;align-items:center;gap:10px;background:var(--tg);color:#fff;padding:12px 20px;border-radius:50px;text-decoration:none;font-weight:500;box-shadow:0 8px 24px rgba(42,171,238,.4);transition:all .3s}
+.tg-tab:hover{transform:translateY(-3px)}
+.tg-tab svg{width:22px;height:22px;fill:#fff}
+.tg-section{padding:100px 0;background:linear-gradient(135deg,#e3f2fd,#bbdefb)}
+.tg-card{max-width:600px;margin:0 auto;background:#fff;border-radius:24px;padding:48px;text-align:center;box-shadow:0 20px 60px rgba(42,171,238,.15)}
+.tg-card .tg-icon{width:80px;height:80px;background:var(--tg);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
+.tg-card .tg-icon svg{width:40px;height:40px;fill:#fff}
+.tg-card h2{font-size:2rem;margin-bottom:12px}.tg-card p{color:var(--text2);margin-bottom:28px;font-size:1.1rem}
+.tg-username{font-size:1.3rem;font-weight:600;color:var(--tg);margin-bottom:24px;display:block;text-decoration:none}
+.detail-section{padding:100px 0;background:var(--accent-l)}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}.detail-image{width:100%;height:450px;border-radius:20px;overflow:hidden;box-shadow:0 20px 40px rgba(45,90,39,.1)}.detail-image img{width:100%;height:100%;object-fit:cover}.detail-content h2{font-size:2.8rem;margin-bottom:24px}.detail-content>p{color:var(--text2);margin-bottom:40px;font-size:1.15rem;line-height:1.7}.detail-points{display:flex;flex-direction:column;gap:28px;margin-bottom:40px}.point{display:flex;gap:20px}.point-number{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--accent);font-weight:bold;min-width:40px;opacity:.8}.point-text h4{font-size:1.2rem;margin-bottom:6px;font-family:'Inter',sans-serif;font-weight:600}.point-text p{font-size:1rem;color:var(--text2)}
+.split-section{padding:120px 0;text-align:center}.split-section h2{font-size:3.2rem;margin-bottom:24px}.split-section p{max-width:650px;margin:0 auto 48px;color:var(--text2);font-size:1. 25rem;line-height:1.7}.split-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.location-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:stretch}.location-info{display:flex;flex-direction:column;gap:28px;padding:40px;background:var(--accent-l);border-radius:20px}.location-item{display:flex;gap:20px;align-items:flex-start}.location-icon{font-size:2rem;min-width:50px;height:50px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(45,90,39,.08)}.location-item h4{font-family:'Inter',sans-serif;font-weight:600;font-size:1.1rem;margin-bottom:6px}.location-item p{color:var(--text2);line-height:1.6;font-size:.98rem}.location-btn{margin-top:auto;align-self:flex-start}.location-map-wrapper{border-radius:20px;overflow:hidden;box-shadow:0 12px 32px rgba(45,90,39,.1);border:1px solid var(--border);min-height:450px}.location-map{width:100%;height:100%;min-height:450px}
+.gallery{padding:100px 0}.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.gallery-item{position:relative;overflow:hidden;border-radius:12px;cursor:pointer;aspect-ratio:1/1;background:#f0f4f0;transition:transform .3s,box-shadow .3s}.gallery-item:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(45,90,39,.15)}.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.gallery-item:hover img{transform:scale(1.08)}
+.lightbox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.95);z-index:9999;align-items:center;justify-content:center;padding:40px}.lightbox.active{display:flex}.lightbox-img-wrapper{position:relative;max-width:90%;max-height:85vh;overflow:hidden;border-radius:12px;cursor:grab;touch-action:none}.lightbox-img-wrapper:active{cursor:grabbing}.lightbox-img-wrapper img{max-width:100%;max-height:85vh;object-fit:contain;transition:transform .2s ease;transform-origin:center center;user-select:none;-webkit-user-drag:none}.lightbox-close{position:absolute;top:24px;right:32px;background:#fff;color:var(--text);border:none;width:48px;height:48px;border-radius:50%;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10001}.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);color:var(--text);border:none;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10001}.lightbox-prev{left:24px}.lightbox-next{right:24px}.lightbox-counter{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;background:rgba(0,0,0,.5);padding:6px 16px;border-radius:20px;z-index:10001}.zoom-controls{position:absolute;bottom:24px;right:32px;display:flex;gap:8px;z-index:10001}.zoom-btn{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.9);border:none;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}.zoom-level{position:absolute;bottom:24px;left:32px;color:#fff;font-size:13px;background:rgba(0,0,0,.5);padding:6px 12px;border-radius:20px;z-index:10001}.zoom-hint{position:absolute;top:24px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;background:rgba(0,0,0,.6);padding:8px 16px;border-radius:20px;z-index:10001;opacity:0;transition:opacity .3s}.zoom-hint.show{opacity:1}
+.faq{padding:100px 0;background:#f5f5f4}.faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:20px}.faq-item{background:#fff;padding:36px;border-radius:16px;border:1px solid var(--border)}.faq-item h3{font-size:1.25rem;margin-bottom:12px;font-family:'Inter',sans-serif;font-weight:600}.faq-item p{color:var(--text2);line-height:1.7}
+.reviews{padding:100px 0;text-align:center}.rating{font-size:2.5rem;font-weight:bold;color:var(--accent);margin-bottom:8px;font-family:'Playfair Display',serif}.rating-label{color:var(--text2);margin-bottom:48px;font-size:1.1rem}.
+ reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;text-align:left}.review-card{background:#fff;padding:36px;border-radius:16px;border:1px solid var(--border);position:relative}.review-card::before{content:'"';position:absolute;top:20px;left:24px;font-size:4rem;color:var(--accent-l);font-family:'Playfair Display',serif;line-height:1}.review-text{font-size:1.15rem;margin-bottom:28px;line-height:1.6;position:relative;z-index:1}.review-author{font-weight:600;font-size:.95rem;color:var(--text2);display:flex;justify-content:space-between;align-items:center}.review-link{color:var(--accent);text-decoration:none;font-size:.9rem}
+.footer-cta{padding:120px 0;text-align:center;background:var(--accent);color:#fff}.footer-cta h2{font-size:3.5rem;margin-bottom:24px;color:#fff}.footer-cta p{max-width:600px;margin:0 auto 48px;opacity:.9;font-size:1.25rem;line-height:1.7}.footer-cta .btn-primary{background:#fff;color:var(--accent)}.footer-cta .btn-secondary{border-color:rgba(255,255,255,.4);color:#fff}.footer-contacts{margin-top:32px;font-size:1.3rem;font-weight:500}.footer-contacts a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+@media(max-width:900px){.detail-grid,.location-grid{grid-template-columns:1fr;gap:48px}.location-map-wrapper,.location-map{min-height:350px}.hero h1{font-size:3.5rem}.gallery-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.hero h1{font-size:2.8rem}.hero p{font-size:1.1rem}.section-header h2{font-size:2.2rem}.hero-buttons{flex-direction:column;align-items:center}.btn{width:100%;max-width:320px}.detail-content h2{font-size:2.2rem}.gallery-grid{grid-template-columns:repeat(2,1fr);gap:10px}.lightbox-nav{width:40px;height:40px}.lightbox-prev{left:10px}.lightbox-next{right:10px}.lightbox-close{top:16px;right:16px;width:40px;height:40px;font-size:20px}.zoom-controls{bottom:16px;right:16px}.zoom-btn{width:38px;height:38px;font-size:18px}.zoom-level{bottom:16px;left:16px;font-size:12px}.tg-tab{right:10px;bottom:10px;padding:10px 14px}.tg-tab-text{display:none}}
+</style>
+</head>
+<body>
+
+<a href="https://t.me/Irina_evgenjevna_m" target="_blank" class="tg-tab">
+<svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.141.121.099.154.232.17.325.015.093.034.305.019.471z"/></svg>
+<span class="tg-tab-text">Telegram</span>
+</a>
+
+<section class="hero"><div class="container"><h1>Сад под стеклом.</h1><p>Флорариумы и авторские букеты в Москве.<br>Выберите живой подарок вместе с флористом.</p><div class="hero-buttons"><a href="https://t.me/Irina_evgenjevna_m" target="_blank" class="btn btn-tg">Написать в Telegram</a><a href="tel:+79163400621" class="btn btn-secondary">Позвонить</a></div><div class="hero-photo"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/meerkat-1-640.webp" alt="Флорариум с сурикатом"></div></div></section>
+
+<section class="tg-section"><div class="container"><div class="tg-card">
+<div class="tg-icon"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.
+ 002.321.023.465.141.121.099.154.232.17.325.015.093.034.305.019.471z"/></svg></div>
+<h2>Свяжитесь с флористом</h2>
+<p>Поможем выбрать композицию, обсудим доставку и ответим на все вопросы</p>
+<a href="https://t.me/Irina_evgenjevna_m" target="_blank" class="tg-username">@Irina_evgenjevna_m</a>
+<a href="https://t.me/Irina_evgenjevna_m" target="_blank" class="btn btn-tg">Открыть в Telegram</a>
+</div></div></section>
+
+<section class="detail-section"><div class="container"><div class="detail-grid"><div class="detail-image"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/hedgehogs-1-640.webp" alt="Флорариум с ёжиками"></div><div class="detail-content"><h2>Целый мир в деталях</h2><p>В этом флорариуме всего 25 сантиметров от края до края. А внутри — озеро, каменный берег и два маленьких обитателя.</p><div class="detail-points"><div class="point"><div class="point-number">01</div><div class="point-text"><h4>Витражные грани</h4><p>Прозрачные грани соединены тонкими швами. Через каждую открывается свой вид на сад.</p></div></div><div class="point"><div class="point-number">02</div><div class="point-text"><h4>Берег озера</h4><p>Бирюзовая вода отлита из прозрачной смолы. У самого дна видны маленькие ракушки.</p></div></div><div class="point"><div class="point-number">03</div><div class="point-text"><h4>Два ёжика</h4><p>Пара миниатюрных ёжиков прячется между листьями у каменистого берега.</p></div></div></div><a href="https://t.me/Irina_evgenjevna_m" target="_blank" class="btn btn-primary">Узнать о флорариуме с ёжиками</a></div></div></div></section>
+
+<section class="split-section"><div class="container"><h2>Букет в её цветах</h2><p>Для того, кто любит растить и наблюдать, — сад под стеклом. А если хочется вручить цветы в особенный день, начните с любимого оттенка.</p><div class="split-buttons"><a href="https://t.me/Irina_evgenjevna_m" target="_blank" class="btn btn-tg">Подобрать букет</a><a href="#gallery" class="btn btn-secondary">Смотреть работы</a><a href="https://t.me/Irina_evgenjevna_m" target="_blank" class="btn btn-secondary">Выбрать флорариум</a></div></div></section>
+
+<section class="location"><div class="container"><div class="section-header"><h2>Где нас <em>найти</em></h2><p>Наша мастерская — в тихом районе Москвы. Заходите на чай и посмотреть флорариумы вживую.</p></div><div class="location-grid"><div class="location-info"><div class="location-item"><div class="location-icon">📍</div><div><h4>Адрес мастерской</h4><p>Москва, ул. Маршала Катукова, 1</p></div></div><div class="location-item"><div class="location-icon">🚇</div><div><h4>Как добраться</h4><p>Метро «Строгино»<br>5 минут пешком</p></div></div><div class="location-item"><div class="location-icon">🕐</div><div><h4>Часы работы</h4><p>Круглосуточно, без выходных</p></div></div><a href="https://yandex.ru/maps/?pt=37.3913,55.7996&z=16&l=map" target="_blank" class="btn btn-primary location-btn">Построить маршрут</a></div><div class="location-map-wrapper"><div id="map" class="location-map"></div></div></div></div></section>
+
+<section class="gallery" id="gallery"><div class="container"><div class="section-header"><h2>Наши <em>работы</em></h2><p>Композиции из нашей мастерской. Нажмите на фото, чтобы рассмотреть в деталях.</p></div><div class="gallery-grid">
+<div class="gallery-item" data-index="0"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/meerkat-1-640.webp" alt="Сурикат среди суккулентов"></div>
+<div class="gallery-item" data-index="1"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/meerkat-8-640.webp" alt="Сурикат вблизи"></div>
+<div class="gallery-item" data-index="2"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/meerkat-2-640.webp" alt="Сурикат сбоку"></div>
+<div class="gallery-item" data-index="3"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/hedgehogs-1-640.webp" alt="Флорариум с ёжиками"></div>
+<div class="gallery-item" data-index="4"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/hedgehogs-6-640.
+ webp" alt="Ёжики у озера"></div>
+<div class="gallery-item" data-index="5"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/hedgehogs-3-640.webp" alt="Ёжики вблизи"></div>
+<div class="gallery-item" data-index="6"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/hedgehogs-5-640.webp" alt="Детали флорариума"></div>
+<div class="gallery-item" data-index="7"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/hedgehogs-7-640.webp" alt="Берег озера"></div>
+<div class="gallery-item" data-index="8"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/fox-ficus-1-640.webp" alt="Фикус с лисёнком"></div>
+<div class="gallery-item" data-index="9"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/fox-ficus-6-640.webp" alt="Лисёнок вблизи"></div>
+<div class="gallery-item" data-index="10"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/forest-story-1-640.webp" alt="Лесная сказка"></div>
+<div class="gallery-item" data-index="11"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/forest-story-4-640.webp" alt="Лесная сказка вблизи"></div>
+<div class="gallery-item" data-index="12"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/box-1-640.webp" alt="Цветы в коробке"></div>
+<div class="gallery-item" data-index="13"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/box-2-640.webp" alt="Коробка вблизи"></div>
+<div class="gallery-item" data-index="14"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/velvet-4-640.webp" alt="Бархатный шарм"></div>
+<div class="gallery-item" data-index="15"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/irina-atelier-640.webp" alt="Ирина в мастерской"></div>
+<div class="gallery-item" data-index="16"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/irina-plum-640.webp" alt="Букет сливовый"></div>
+<div class="gallery-item" data-index="17"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/irina-blush-640.webp" alt="Букет пудровый"></div>
+<div class="gallery-item" data-index="18"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/irina-green-640.webp" alt="Букет зелёный"></div>
+<div class="gallery-item" data-index="19"><img src="https://magic-in-glass-moscow.nebog1n.chatgpt.site/assets/studio/irina-peach-640.webp" alt="Букет персиковый"></div>
+</div></div></section>
+
+<div class="lightbox" id="lightbox">
+<button class="lightbox-close" id="lightboxClose">✕</button>
+<button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+<button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+<div class="lightbox-img-wrapper" id="lightboxWrapper"><img src="" alt="" id="lightboxImg"></div>
+<div class="zoom-level" id="zoomLevel">100%</div>
+<div class="zoom-controls"><button class="zoom-btn" id="zoomOut">−</button><button class="zoom-btn" id="zoomReset">⟲</button><button class="zoom-btn" id="zoomIn">+</button></div>
+<div class="zoom-hint" id="zoomHint">Щипок для зума · Двойной тап</div>
+<div class="lightbox-counter" id="lightboxCounter">1 / 20</div>
+</div>
+
+<section class="faq"><div class="container"><div class="section-header"><h2>Перед заказом</h2><p>О выборе работы, доставке и жизни сада у вас дома.</p></div><div class="faq-list"><div class="faq-item"><h3>Как заказать к определённой дате?</h3><p>Напишите в Telegram <a href="https://t.me/Irina_evgenjevna_m" style="color:var(--tg);text-decoration:none;font-weight:600">@Irina_evgenjevna_m</a>. Назовите дату, бюджет и понравившуюся работу.</p></div><div class="faq-item"><h3>Как узнать стоимость доставки?</h3><p>Пришлите адрес в Москве и желаемое время. Флорист проверит возможность доставки и сообщит её стоимость до оформления заказа.</p></div><div class="faq-item"><h3>Как ухаживать за флорариумом?</h3><p>У суккулентов и лиственных растений разный режим полива.
+ Спросите у флориста, где поставить именно ваш сад и как часто его поливать.</p></div></div></div></section>
+
+<section class="reviews"><div class="container"><div class="rating">4,98 / 5</div><div class="rating-label">Оценка покупателей</div><div class="reviews-grid"><div class="review-card"><p class="review-text">«Всё супер, флорариум как на картинке, отличный сервис!»</p><div class="review-author"><span>Алексей, февраль 2025</span><a href="#" class="review-link">Читать отзыв</a></div></div><div class="review-card"><p class="review-text">«Очень красивые и свежие цветы! Спасибо большое!»</p><div class="review-author"><span>Люба, ноябрь 2026</span><a href="#" class="review-link">Читать отзыв</a></div></div></div></div></section>
+
+<section class="footer-cta"><div class="container"><h2>Что вам собрать?</h2><p>Расскажите, для кого ищете подарок и к какой дате. Вместе выберем сад под стеклом или букет.</p><div class="hero-buttons"><a href="https://t.me/Irina_evgenjevna_m" target="_blank" class="btn btn-tg">Написать @Irina_evgenjevna_m</a><a href="tel:+79163400621" class="btn btn-secondary">Позвонить флористу</a></div><div class="footer-contacts"><a href="https://t.me/Irina_evgenjevna_m" target="_blank">@Irina_evgenjevna_m</a> · <a href="tel:+79163400621">+7 916 340-06-21</a></div></div></section>
+
+<script src="https://api-maps.yandex.ru/2.1/?apikey=ваш_api_ключ&lang=ru_RU"></script>
+<script>
+ymaps.ready(()=>{const m=new ymaps.Map("map",{center:[55.7996,37.3913],zoom:16,controls:['zoomControl']});m.geoObjects.add(new ymaps.Placemark([55.7996,37.3913],{hintContent:'Сад под стеклом — ул. Маршала Катукова, 1'},{iconLayout:'default#image',iconImageHref:'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="44" height="54" viewBox="0 0 44 54"><path d="M22 0C10 0 0 10 0 22c0 16 22 32 22 32s22-16 22-32C44 10 34 0 22 0z" fill="%232d5a27"/><circle cx="22" cy="22" r="8" fill="white"/></svg>',iconImageSize:[44,54],iconImageOffset:[-22,-54]}));m.behaviors.disable(['scrollZoom','drag'])});
+const gi=document.querySelectorAll('.gallery-item'),lb=document.getElementById('lightbox'),lbi=document.getElementById('lightboxImg'),lbc=document.getElementById('lightboxCounter'),lzw=document.getElementById('lightboxWrapper'),zl=document.getElementById('zoomLevel'),zh=document.getElementById('zoomHint');
+let ci=0,vi=[],zoom=1,panX=0,panY=0,isPanning=false,startX=0,startY=0,lastTouchDist=0;
+const uv=()=>vi=Array.from(gi);
+gi.forEach(it=>it.onclick=function(){uv();ci=vi.findIndex(e=>e.dataset.index===this.dataset.index);openLightbox()});
+function openLightbox(){const im=vi[ci].querySelector('img');lbi.src=im.src;lbc.textContent=`${ci+1} / ${vi.length}`;resetZoom();lb.classList.add('active');document.body.style.overflow='hidden';if('ontouchstart' in window){zh.classList.add('show');setTimeout(()=>zh.classList.remove('show'),3000)}}
+function closeLightbox(){lb.classList.remove('active');document.body.style.overflow='';resetZoom()}
+function resetZoom(){zoom=1;panX=0;panY=0;applyTransform()}
+function applyTransform(){lbi.style.transform=`translate(${panX}px,${panY}px) scale(${zoom})`;zl.textContent=`${Math.round(zoom*100)}%`}
+function zoomIn(){zoom=Math.min(zoom+0.25,4);applyTransform()}
+function zoomOut(){zoom=Math.max(zoom-0.25,0.25);if(zoom<=1){panX=0;panY=0}applyTransform()}
+document.getElementById('zoomIn').onclick=zoomIn;document.getElementById('zoomOut').onclick=zoomOut;document.getElementById('zoomReset').onclick=resetZoom;
+lzw.addEventListener('wheel',e=>{e.preventDefault();if(e.deltaY<0)zoomIn();else zoomOut()},{passive:false});
+lzw.addEventListener('dblclick',()=>{if(zoom>1)resetZoom();else{zoom=2.5;applyTransform()}});
+lzw.addEventListener('mousedown',e=>{if(zoom>1){isPanning=true;startX=e.clientX-panX;startY=e.clientY-panY;e.preventDefault()}});
+document.addEventListener('mousemove',e=>{if(isPanning){panX=e.clientX-startX;panY=e.clientY-startY;applyTransform()}});
+document.addEventListener('mouseup',()=>isPanning=false);
+lzw.addEventListener('touchstart',e=>{if(e.touches.length===2){e.
+ preventDefault();lastTouchDist=getTouchDist(e.touches)}else if(e.touches.length===1&&zoom>1){isPanning=true;startX=e.touches[0].clientX-panX;startY=e.touches[0].clientY-panY}},{passive:false});
+lzw.addEventListener('touchmove',e=>{if(e.touches.length===2){e.preventDefault();const dist=getTouchDist(e.touches);const delta=dist-lastTouchDist;zoom=Math.min(Math.max(zoom+delta*0.01,0.25),4);lastTouchDist=dist;applyTransform()}else if(isPanning&&e.touches.length===1){e.preventDefault();panX=e.touches[0].clientX-startX;panY=e.touches[0].clientY-startY;applyTransform()}},{passive:false});
+lzw.addEventListener('touchend',()=>{isPanning=false;if(zoom<1){zoom=1;panX=0;panY=0;applyTransform()}});
+let lastTap=0;lzw.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTap<300){e.preventDefault();if(zoom>1)resetZoom();else{zoom=2.5;applyTransform()}}lastTap=now});
+function getTouchDist(touches){return Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY)}
+document.getElementById('lightboxClose').onclick=closeLightbox;
+document.getElementById('lightboxNext').onclick=()=>{ci=(ci+1)%vi.length;openLightbox()};
+document.getElementById('lightboxPrev').onclick=()=>{ci=(ci-1+vi.length)%vi.length;openLightbox()};
+lb.onclick=e=>{if(e.target===lb)closeLightbox()};
+document.onkeydown=e=>{if(!lb.classList.contains('active'))return;if(e.key==='Escape')closeLightbox();if(e.key==='ArrowRight')document.getElementById('lightboxNext').click();if(e.key==='ArrowLeft')document.getElementById('lightboxPrev').click();if(e.key==='+')zoomIn();if(e.key==='-')zoomOut()};
+</script>
+</body>
+</html>
